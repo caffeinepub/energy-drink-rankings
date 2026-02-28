@@ -1,0 +1,136 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-28T21:52:05.792Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 6,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Implement a Motoko backend that stores per-user ratings on-chain. The backend must expose functions to: submit or update a user's ratings for a drink (keyed by caller principal + drink ID), retrieve all ratings for a given drink to compute the community aggregate, and retrieve the calling user's own ratings for a drink.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Update the Community Ratings section (UserRatings) on the frontend to persist and load ratings via the backend canister instead of localStorage. When a user is authenticated, their previously submitted scores must pre-populate the sliders on load. Unauthenticated users should see a prompt to log in before they can submit ratings.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "frontend/src/hooks/useSaveCallerUserProfile.ts",
+          "frontend/src/hooks/useGetMyRating.ts",
+          "frontend/src/hooks/useGetDrinkRatings.ts",
+          "frontend/src/hooks/useRateDrink.ts",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/components/UserRatingCard.tsx",
+          "frontend/src/components/UserRatings.tsx",
+          "frontend/src/components/Leaderboard.tsx",
+          "frontend/src/components/CompareSection.tsx",
+          "frontend/src/components/AuraRatings.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/components/UserRatingCard.tsx",
+          "frontend/src/components/UserRatings.tsx",
+          "frontend/src/components/Leaderboard.tsx",
+          "frontend/src/components/CompareSection.tsx",
+          "frontend/src/components/AuraRatings.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Implement a backend function to support community-submitted drinks. The backend must store community drinks with: drinkId (auto-generated), name (required), optional short description, creator principal, and a ratings store (same structure as REQ-10). Expose functions to: add a new community drink, list all community drinks, and retrieve a specific community drink.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Add an 'Add a New Drink' form within the Community Ratings section, visible only to authenticated users. The form must include: a required drink name text field, an optional short description text field, and 7 category sliders (range 0–10, step 0.1) for the user's initial ratings. On submit, the drink is created via the backend and immediately appears in the Community Ratings section. The submitting user's initial ratings are also saved via submitRating.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useAddCommunityDrink.ts",
+          "frontend/src/hooks/useListCommunityDrinks.ts",
+          "frontend/src/components/AddDrinkForm.tsx",
+          "frontend/src/components/UserRatings.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/AddDrinkForm.tsx",
+          "frontend/src/components/UserRatings.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Display community-submitted drinks in the Community Ratings section alongside the original 5 drinks. Each community drink card must show the drink name, optional description, the submitter's username or truncated principal, the community aggregate scores, submission count, and support rating submissions from other authenticated users using the same slider + submit pattern.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/CommunityDrinkCard.tsx",
+          "frontend/src/components/UserRatings.tsx",
+          "frontend/src/data/auraScores.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/CommunityDrinkCard.tsx",
+          "frontend/src/components/UserRatings.tsx",
+          "frontend/src/data/auraScores.ts"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Integrate Internet Identity authentication into the app. Add a Login/Logout button (visible in the navigation bar and/or hero area). Expose the authenticated principal throughout the app so ratings and drink submissions can be tied to a specific user.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/LoginButton.tsx",
+          "frontend/src/components/Hero.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/LoginButton.tsx",
+          "frontend/src/components/Hero.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AddDrinkForm.tsx",
+    "frontend/src/components/AuraRatingCard.tsx",
+    "frontend/src/components/AuraRatings.tsx",
+    "frontend/src/components/CommunityDrinkCard.tsx",
+    "frontend/src/components/CompareSection.tsx",
+    "frontend/src/components/Hero.tsx",
+    "frontend/src/components/Leaderboard.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/UserRatingCard.tsx",
+    "frontend/src/components/UserRatings.tsx",
+    "frontend/src/data/auraScores.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useUserRatings.ts",
+    "frontend/src/utils/urlParams.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "frontend/src/App.tsx": "Root app component composing all sections, managing profile setup modal, and providing QueryClient context with correct prop names matching component interfaces.",
+  "frontend/src/data/auraScores.ts": "Restored original aura scores data with all original exports (DrinkName, CategoryName, CATEGORIES, CATEGORY_SHORT, DRINKS, getAuraAverage) plus new aliases (CATEGORY_LABELS, drinks, averageScores) for compatibility with both old and new components.",
+  "frontend/src/hooks/useUserRatings.ts": "localStorage-based ratings hook for the original 5 drinks, updated to use string keys instead of DrinkName for storage maps and fixed Object.values type assertions to resolve TypeScript errors.",
+  "frontend/src/components/Hero.tsx": "Full-screen hero section with animated typewriter tagline, navigation links, and LoginButton integrated in the top-right of the nav bar.",
+  "frontend/src/components/Leaderboard.tsx": "Leaderboard ranking all 5 drinks by composite Aura + community score, fixed imports to use correct export names from auraScores.",
+  "frontend/src/components/RadarChartCard.tsx": "Recharts radar chart component for dual Aura/Community overlay, restored correct imports of CATEGORY_SHORT and CategoryName from auraScores.",
+  "frontend/src/components/AuraRatingCard.tsx": "Individual Aura drink card with radar chart and category score bars, updated to accept a single DrinkAggregate prop instead of the full AllAggregates map.",
+  "frontend/src/components/AuraRatings.tsx": "Grid of AuraRatingCard components for all 5 original drinks, updated to pass per-drink aggregate directly from AllAggregates.",
+  "frontend/src/components/UserRatingCard.tsx": "Interactive 7-slider rating card for the original 5 hardcoded drinks, with `onSubmit` typed as `(drinkName: DrinkName, scores: DrinkScores) => void` to match the `useUserRatings` hook signature.",
+  "frontend/src/components/UserRatings.tsx": "Community Ratings section rendering original drink cards, AddDrinkForm (auth-gated), and community-submitted CommunityDrinkCards from the backend.",
+  "frontend/src/components/CompareSection.tsx": "Category comparison bar chart section, fixed imports and typed the CustomTooltip props to remove any types.",
+  "frontend/src/components/Footer.tsx": "Site footer with copyright year, disclaimer text, and caffeine.ai attribution link with UTM tracking parameters.",
+  "frontend/src/index.css": "Global stylesheet defining the dark neon design system with OKLCH color tokens, Space Grotesk font import, custom slider thumb styles, neon utility classes, and keyframe animations.",
+  "frontend/tailwind.config.js": "Extended Tailwind configuration with Space Grotesk font, neon accent colors (neon-blue, neon-green, neon-purple), brand color palette for all 5 drinks, and custom animation keyframes.",
+  "frontend/src/hooks/useQueries.ts": "Central React Query hooks file managing all backend interactions including user profile CRUD, community drink listing/creation, per-drink rating fetching, and rating submission with proper cache invalidation.",
+  "frontend/src/components/LoginButton.tsx": "Login/logout button component using useInternetIdentity hook, shows login state with icons and clears React Query cache on logout.",
+  "frontend/src/components/ProfileSetupModal.tsx": "First-time login modal dialog prompting new users to enter their name, calls useSaveCallerUserProfile mutation and closes on success.",
+  "frontend/src/components/AddDrinkForm.tsx": "Collapsible form for authenticated users to add a new community drink with name, optional description, and 7 category sliders using CategoryName types.",
+  "frontend/src/components/CommunityDrinkCard.tsx": "Card for community-submitted drinks showing name, description, creator, aggregate rating, and 7-slider rating form for authenticated users using CategoryName types."
+}

@@ -1,0 +1,149 @@
+{
+  "kind": "build_request",
+  "title": "Internet Identity Auth + Per-User Ratings + Community Drink Submission",
+  "projectName": "Energy Drink Rankings",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "text": "Integrate Internet Identity authentication into the app. Add a Login/Logout button (visible in the navigation bar and/or hero area). Expose the authenticated principal throughout the app so ratings and drink submissions can be tied to a specific user.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "yes add user auth so visitors can save their ratings"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A Login button is visible in the nav when the user is not authenticated",
+        "Clicking Login opens the Internet Identity flow",
+        "After successful login, a Logout button replaces the Login button",
+        "The authenticated principal is accessible to rating and drink submission components",
+        "Logging out clears the session and returns to the unauthenticated state"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement a Motoko backend that stores per-user ratings on-chain. The backend must expose functions to: submit or update a user's ratings for a drink (keyed by caller principal + drink ID), retrieve all ratings for a given drink to compute the community aggregate, and retrieve the calling user's own ratings for a drink.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-6"
+        ],
+        "quotes": [
+          "ratings be saved per user",
+          "Per-user ratings saved on-chain — each logged-in user has their own submission that contributes to the community aggregate"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores a mapping of (principal, drinkId) → ratings object with 7 category scores",
+        "submitRating(drinkId, scores) updates or creates the calling user's rating entry",
+        "getRatingsForDrink(drinkId) returns all user submissions for that drink so the frontend can compute the aggregate",
+        "getMyRating(drinkId) returns the caller's own previously submitted scores if they exist",
+        "Community aggregate (average across all users) is derivable from the returned ratings"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Update the Community Ratings section (UserRatings) on the frontend to persist and load ratings via the backend canister instead of localStorage. When a user is authenticated, their previously submitted scores must pre-populate the sliders on load. Unauthenticated users should see a prompt to log in before they can submit ratings.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-6"
+        ],
+        "quotes": [
+          "ratings be saved per user",
+          "each logged-in user has their own submission that contributes to the community aggregate"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On load, authenticated users see their own previously submitted scores pre-filled in the sliders",
+        "Submitting a rating calls the backend submitRating function rather than writing to localStorage",
+        "Community aggregate averages and submission counts are computed from all backend-stored ratings",
+        "Unauthenticated users see a 'Log in to rate' prompt instead of enabled sliders",
+        "The leaderboard and Compare section continue to update dynamically based on the community aggregate from the backend"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Implement a backend function to support community-submitted drinks. The backend must store community drinks with: drinkId (auto-generated), name (required), optional short description, creator principal, and a ratings store (same structure as REQ-10). Expose functions to: add a new community drink, list all community drinks, and retrieve a specific community drink.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Add new drink name + short optional description + sliders for al 7 categories"
+        ]
+      },
+      "acceptanceCriteria": [
+        "addCommunityDrink(name, description?) creates a new drink entry stored on-chain and returns its generated ID",
+        "getCommunityDrinks() returns all community-submitted drinks with their metadata",
+        "Community drinks are persisted across canister upgrades (stable storage)"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add an 'Add a New Drink' form within the Community Ratings section, visible only to authenticated users. The form must include: a required drink name text field, an optional short description text field, and 7 category sliders (range 0–10, step 0.1) for the user's initial ratings. On submit, the drink is created via the backend and immediately appears in the Community Ratings section. The submitting user's initial ratings are also saved via submitRating.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Add new drink name + short optional description + sliders for al 7 categories",
+          "Allow users to add a new drink only under the 'Community Ratings' section"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The 'Add a New Drink' form is only visible when the user is authenticated",
+        "Form includes a required name field, an optional short description field, and 7 labeled sliders (0–10, step 0.1)",
+        "Submitting the form calls addCommunityDrink and submitRating with the provided scores",
+        "The newly added drink card appears in the Community Ratings grid immediately after submission",
+        "Form validates that the drink name is non-empty before allowing submission",
+        "A loading/disabled state is shown on the submit button while the backend call is in progress"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Display community-submitted drinks in the Community Ratings section alongside the original 5 drinks. Each community drink card must show the drink name, optional description, the submitter's username or truncated principal, the community aggregate scores, submission count, and support rating submissions from other authenticated users using the same slider + submit pattern.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Allow users to add a new drink only under the 'Community Ratings' section"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Community drink cards render in the same grid as the original drink rating cards",
+        "Each card shows drink name, optional description, and a truncated creator principal or label",
+        "Aggregate scores and submission count update live after new ratings are submitted",
+        "Authenticated users can rate community-submitted drinks using the same 7-slider interface",
+        "Community drinks are fetched from the backend on page load and refresh after a new drink is added"
+      ]
+    }
+  ],
+  "constraints": [
+    "All Motoko logic must remain in backend/main.mo as a single actor",
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui",
+    "Community drink submission form must only appear inside the Community Ratings section, not elsewhere in the app",
+    "Use stable variables in Motoko to ensure ratings and community drinks persist across upgrades"
+  ],
+  "nonGoals": [
+    "Allowing unauthenticated users to submit ratings",
+    "Adding community drinks outside the Community Ratings section",
+    "Modifying the existing 5 hardcoded drinks or their Aura scores",
+    "Migrating existing localStorage ratings to the backend automatically",
+    "Adding social features such as comments, likes, or drink deletion"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

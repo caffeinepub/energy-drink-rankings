@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Interactive single-page Energy Drink Rankings website with research-based Aura Ratings, user rating sliders, animated radar/spider charts, live leaderboard, and dark neon design. Features 5 drinks (Red Bull, Vuka, Celsius, Monster, Ghost) rated across 7 categories, with Chart.js visualizations. Adding Internet Identity auth for per-user rating persistence and a Community Ratings section where authenticated users can add new drinks.",
+  "architectural_notes": [
+    "Single HTML file with embedded CSS and JavaScript",
+    "Chart.js for animated radar/spider charts",
+    "5 drinks × 7 categories rating system (Taste, Wakefulness, Energy, Caffeine Content, Health Status, Value for Money, Ingredient Transparency)",
+    "Dark neon theme with per-brand color accents (Red Bull #C8102E, Vuka #00C896, Celsius #FF6B35, Monster #39FF14, Ghost #8B5CF6)",
+    "Internet Identity used for authentication; per-user ratings stored on-chain via Motoko canister",
+    "Community Ratings section allows authenticated users to submit new drinks with name, optional description, and 7-category sliders"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-build-a-single-page-react-application-with-a-dark-neon-theme-deep-dark-background-electric-blue-00bfff-neon-green-39ff14-and-purple-gradient-accents-apply-consistent-neon-glow-effects-smooth-animated-transitions-and-hover-states-throughout-typography-should-feel-bold-and-modern-layout-must-be-fully-responsive-for-mobile-and-desktop",
+      "title": "Build a single-page React application with a dark neon theme (deep dark background, electric blue #00BFFF, neon green #39FF14, and purple gradient accents). Apply consistent neon glow effects, smooth animated transitions, and hover states throughout. Typography should feel bold and modern. Layout must be fully responsive for mobile and desktop.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-hero-section-at-the-top-of-the-page-with-the-title-energy-drink-rankings-and-an-animated-tagline-include-smooth-scroll-navigation-links-to-the-leaderboard-aura-ratings-user-ratings-and-compare-sections",
+      "title": "Create a Hero section at the top of the page with the title 'Energy Drink Rankings' and an animated tagline. Include smooth scroll navigation links to the Leaderboard, Aura Ratings, User Ratings, and Compare sections.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-overall-leaderboard-section-that-ranks-all-5-drinks-by-their-composite-score-average-of-aura-score-and-user-average-score-or-aura-only-if-no-user-ratings-exist-display-each-drink-s-rank-name-composite-score-and-brand-color-accent-the-leaderboard-must-update-dynamically-when-user-ratings-are-submitted",
+      "title": "Implement an Overall Leaderboard section that ranks all 5 drinks by their composite score (average of Aura score and User average score, or Aura-only if no user ratings exist). Display each drink's rank, name, composite score, and brand color accent. The leaderboard must update dynamically when user ratings are submitted.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-aura-ratings-section-displaying-a-card-for-each-of-the-5-drinks-with-their-research-based-scores-across-all-7-categories-each-card-must-show-drink-name-an-animated-radar-spider-chart-using-chart-js-visualizing-all-7-category-scores-and-a-list-of-individual-category-scores-with-labels-use-the-provided-exact-aura-scores-for-all-drinks-and-categories",
+      "title": "Create an Aura Ratings section displaying a card for each of the 5 drinks with their research-based scores across all 7 categories. Each card must show: drink name, an animated radar/spider chart (using Chart.js) visualizing all 7 category scores, and a list of individual category scores with labels. Use the provided exact Aura scores for all drinks and categories.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-user-ratings-section-with-interactive-slider-cards-for-each-drink-each-card-must-have-7-sliders-range-0-10-step-0-1-for-each-rating-category-a-submit-rating-button-and-display-the-current-aggregate-average-and-submission-count-per-drink-submitted-ratings-must-be-persisted-in-localstorage-so-they-survive-page-refresh-the-aggregate-averages-must-update-live-after-each-submission",
+      "title": "Implement a User Ratings section with interactive slider cards for each drink. Each card must have 7 sliders (range 0–10, step 0.1) for each rating category, a 'Submit Rating' button, and display the current aggregate average and submission count per drink. Submitted ratings must be persisted in localStorage so they survive page refresh. The aggregate averages must update live after each submission.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-each-drink-card-in-both-the-aura-and-user-ratings-sections-show-a-side-by-side-visual-comparison-of-aura-scores-vs-user-average-scores-for-all-7-categories-this-can-be-a-dual-dataset-radar-chart-aura-dataset-user-dataset-overlaid-or-a-grouped-bar-chart-per-card",
+      "title": "On each drink card in both the Aura and User Ratings sections, show a side-by-side visual comparison of Aura scores vs. User average scores for all 7 categories. This can be a dual-dataset radar chart (Aura dataset + User dataset overlaid) or a grouped bar chart per card.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-compare-section-at-the-bottom-of-the-page-with-a-category-selector-dropdown-when-a-category-is-selected-render-a-horizontal-or-vertical-bar-chart-using-chart-js-that-displays-all-5-drinks-side-by-side-for-that-category-showing-both-aura-scores-and-user-average-scores-as-grouped-bars",
+      "title": "Create a Compare section at the bottom of the page with a category selector dropdown. When a category is selected, render a horizontal or vertical bar chart (using Chart.js) that displays all 5 drinks side-by-side for that category, showing both Aura scores and User average scores as grouped bars.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-a-visually-striking-hero-background-image-featuring-glowing-energy-drink-cans-in-a-dark-neon-lit-environment-with-electric-blue-and-purple-light-streaks",
+      "title": "Generate a visually striking hero background image featuring glowing energy drink cans in a dark, neon-lit environment with electric blue and purple light streaks.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-internet-identity-authentication-into-the-app-add-a-login-logout-button-visible-in-the-navigation-bar-and-or-hero-area-expose-the-authenticated-principal-throughout-the-app-so-ratings-and-drink-submissions-can-be-tied-to-a-specific-user",
+      "title": "Integrate Internet Identity authentication into the app. Add a Login/Logout button (visible in the navigation bar and/or hero area). Expose the authenticated principal throughout the app so ratings and drink submissions can be tied to a specific user.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-community-ratings-section-userratings-on-the-frontend-to-persist-and-load-ratings-via-the-backend-canister-instead-of-localstorage-when-a-user-is-authenticated-their-previously-submitted-scores-must-pre-populate-the-sliders-on-load-unauthenticated-users-should-see-a-prompt-to-log-in-before-they-can-submit-ratings",
+      "title": "Update the Community Ratings section (UserRatings) on the frontend to persist and load ratings via the backend canister instead of localStorage. When a user is authenticated, their previously submitted scores must pre-populate the sliders on load. Unauthenticated users should see a prompt to log in before they can submit ratings.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-add-a-new-drink-form-within-the-community-ratings-section-visible-only-to-authenticated-users-the-form-must-include-a-required-drink-name-text-field-an-optional-short-description-text-field-and-7-category-sliders-range-0-10-step-0-1-for-the-user-s-initial-ratings-on-submit-the-drink-is-created-via-the-backend-and-immediately-appears-in-the-community-ratings-section-the-submitting-user-s-initial-ratings-are-also-saved-via-submitrating",
+      "title": "Add an 'Add a New Drink' form within the Community Ratings section, visible only to authenticated users. The form must include: a required drink name text field, an optional short description text field, and 7 category sliders (range 0–10, step 0.1) for the user's initial ratings. On submit, the drink is created via the backend and immediately appears in the Community Ratings section. The submitting user's initial ratings are also saved via submitRating.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-community-submitted-drinks-in-the-community-ratings-section-alongside-the-original-5-drinks-each-community-drink-card-must-show-the-drink-name-optional-description-the-submitter-s-username-or-truncated-principal-the-community-aggregate-scores-submission-count-and-support-rating-submissions-from-other-authenticated-users-using-the-same-slider-submit-pattern",
+      "title": "Display community-submitted drinks in the Community Ratings section alongside the original 5 drinks. Each community drink card must show the drink name, optional description, the submitter's username or truncated principal, the community aggregate scores, submission count, and support rating submissions from other authenticated users using the same slider + submit pattern.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add Internet Identity authentication so visitors can log in and save ratings per user (contributing to community aggregate)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Community Ratings section with ability for authenticated users to add a new drink (name + optional description + 7-category sliders)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement a Motoko backend that stores per-user ratings on-chain. The backend must expose functions to: submit or update a user's ratings for a drink (keyed by caller principal + drink ID), retrieve all ratings for a given drink to compute the community aggregate, and retrieve the calling user's own ratings for a drink.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement a backend function to support community-submitted drinks. The backend must store community drinks with: drinkId (auto-generated), name (required), optional short description, creator principal, and a ratings store (same structure as REQ-10). Expose functions to: add a new community drink, list all community drinks, and retrieve a specific community drink.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Energy Drink Rankings",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

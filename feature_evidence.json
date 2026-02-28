@@ -1,0 +1,91 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-integrate-internet-identity-authentication-into-the-app-add-a-login-logout-button-visible-in-the-navigation-bar-and-or-hero-area-expose-the-authenticated-principal-throughout-the-app-so-ratings-and-drink-submissions-can-be-tied-to-a-specific-user",
+      "featureTitle": "Integrate Internet Identity authentication into the app. Add a Login/Logout button (visible in the navigation bar and/or hero area). Expose the authenticated principal throughout the app so ratings and drink submissions can be tied to a specific user.",
+      "files": [
+        "frontend/src/components/Hero.tsx",
+        "frontend/src/components/LoginButton.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-community-ratings-section-userratings-on-the-frontend-to-persist-and-load-ratings-via-the-backend-canister-instead-of-localstorage-when-a-user-is-authenticated-their-previously-submitted-scores-must-pre-populate-the-sliders-on-load-unauthenticated-users-should-see-a-prompt-to-log-in-before-they-can-submit-ratings",
+      "featureTitle": "Update the Community Ratings section (UserRatings) on the frontend to persist and load ratings via the backend canister instead of localStorage. When a user is authenticated, their previously submitted scores must pre-populate the sliders on load. Unauthenticated users should see a prompt to log in before they can submit ratings.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AuraRatings.tsx",
+        "frontend/src/components/CompareSection.tsx",
+        "frontend/src/components/Leaderboard.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/components/UserRatingCard.tsx",
+        "frontend/src/components/UserRatings.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-add-a-new-drink-form-within-the-community-ratings-section-visible-only-to-authenticated-users-the-form-must-include-a-required-drink-name-text-field-an-optional-short-description-text-field-and-7-category-sliders-range-0-10-step-0-1-for-the-user-s-initial-ratings-on-submit-the-drink-is-created-via-the-backend-and-immediately-appears-in-the-community-ratings-section-the-submitting-user-s-initial-ratings-are-also-saved-via-submitrating",
+      "featureTitle": "Add an 'Add a New Drink' form within the Community Ratings section, visible only to authenticated users. The form must include: a required drink name text field, an optional short description text field, and 7 category sliders (range 0–10, step 0.1) for the user's initial ratings. On submit, the drink is created via the backend and immediately appears in the Community Ratings section. The submitting user's initial ratings are also saved via submitRating.",
+      "files": [
+        "frontend/src/components/AddDrinkForm.tsx",
+        "frontend/src/components/UserRatings.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-community-submitted-drinks-in-the-community-ratings-section-alongside-the-original-5-drinks-each-community-drink-card-must-show-the-drink-name-optional-description-the-submitter-s-username-or-truncated-principal-the-community-aggregate-scores-submission-count-and-support-rating-submissions-from-other-authenticated-users-using-the-same-slider-submit-pattern",
+      "featureTitle": "Display community-submitted drinks in the Community Ratings section alongside the original 5 drinks. Each community drink card must show the drink name, optional description, the submitter's username or truncated principal, the community aggregate scores, submission count, and support rating submissions from other authenticated users using the same slider + submit pattern.",
+      "files": [
+        "frontend/src/components/CommunityDrinkCard.tsx",
+        "frontend/src/components/UserRatings.tsx",
+        "frontend/src/data/auraScores.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

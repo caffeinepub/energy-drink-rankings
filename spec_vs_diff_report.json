@@ -1,0 +1,101 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-28T21:52:05.788Z",
+  "summary": "The diff implements most of the requested requirements (REQ-9 through REQ-14), including Internet Identity login/logout, backend Motoko actor with per-user ratings and community drinks, frontend community drink cards, AddDrinkForm, and LoginButton. However, several specific acceptance criteria are missing or only partially implemented.",
+  "missing_requirements": [
+    {
+      "id": "REQ-10",
+      "requirement": "Backend stores a mapping of (principal, drinkId) → ratings object with 7 category scores. submitRating must accept and store 7 category scores.",
+      "reason": "The backend in main.mo stores a single Nat rating per (principal, drinkId) rather than a ratings object with 7 category scores. The rateDrink function accepts a single Nat (1-5), not 7 per-category scores. REQ-10 AC explicitly requires a ratings object with 7 category scores.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "On load, authenticated users see their own previously submitted scores pre-filled in the sliders for the original 5 hardcoded drinks. Submitting a rating for original drinks calls the backend submitRating rather than writing to localStorage.",
+      "reason": "UserRatingCard and useUserRatings still use localStorage for the original 5 drinks. Backend rating integration (getMyRating pre-fill, submitRating on submit) is only implemented for community drinks via CommunityDrinkCard, not for the original 5 drink UserRatingCards.",
+      "evidence": [
+        "frontend/src/hooks/useUserRatings.ts",
+        "frontend/src/components/UserRatingCard.tsx",
+        "frontend/src/components/UserRatings.tsx"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Unauthenticated users see a 'Log in to rate' prompt instead of enabled sliders for the original 5 drinks.",
+      "reason": "UserRatingCard does not check authentication state and does not show a 'Log in to rate' prompt. Sliders are always enabled regardless of auth state for the original 5 drinks.",
+      "evidence": [
+        "frontend/src/components/UserRatingCard.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Submitting the Add a New Drink form calls both addCommunityDrink and submitRating with the provided 7-category scores.",
+      "reason": "AddDrinkForm.handleSubmit only calls addDrink.mutateAsync (addCommunityDrink) but does not call submitRating with the initial 7-slider scores. The initial ratings from the form are never persisted via submitRating.",
+      "evidence": [
+        "frontend/src/components/AddDrinkForm.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "ProfileSetupModal requiring new users to enter a name on first login, with a useSaveCallerUserProfile mutation and backend getCallerUserProfile/saveCallerUserProfile functions.",
+      "reason": "The build request does not mention a user profile setup flow, username storage, or a modal for new users to set their name. This is extra functionality not requested.",
+      "evidence": [
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Backend getUserProfile function that restricts access so users can only view their own profile unless they are admin.",
+      "reason": "No requirement mentions a getUserProfile function accessible by principal or any admin-based profile visibility restriction.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "URL parameter utility functions including getUrlParameter, storeSessionParameter, getPersistedUrlParameter, and clearParamFromHash for persisting a caffeineAdminToken across navigation.",
+      "reason": "The build request does not mention URL parameter utilities, admin tokens, or session parameter persistence beyond what is needed for Internet Identity.",
+      "evidence": [
+        "frontend/src/utils/urlParams.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Backend rating stored as a single Nat on a 1-5 scale with the frontend averaging all 7 sliders down to a single number before submitting.",
+      "reason": "REQ-10 explicitly requires a ratings object with 7 category scores. Storing a single aggregated number is a different data model than specified and loses per-category information.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/CommunityDrinkCard.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "confidence": 0.82,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AddDrinkForm.tsx",
+    "frontend/src/components/AuraRatingCard.tsx",
+    "frontend/src/components/AuraRatings.tsx",
+    "frontend/src/components/CommunityDrinkCard.tsx",
+    "frontend/src/components/CompareSection.tsx",
+    "frontend/src/components/Hero.tsx",
+    "frontend/src/components/Leaderboard.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/UserRatingCard.tsx",
+    "frontend/src/components/UserRatings.tsx",
+    "frontend/src/data/auraScores.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useUserRatings.ts",
+    "frontend/src/utils/urlParams.ts",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Internet Identity Auth + Per-User Ratings + Community Drink Submission",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Integrate Internet Identity authentication with Login/Logout button in navigation and expose authenticated principal throughout the app",
+      "acceptanceCriteria": [
+        "A Login button is visible in the nav when the user is not authenticated",
+        "Clicking Login opens the Internet Identity flow",
+        "After successful login, a Logout button replaces the Login button",
+        "The authenticated principal is accessible to rating and drink submission components",
+        "Logging out clears the session and returns to the unauthenticated state"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a LoginButton component using the authorization component's login/logout pattern. Use useInternetIdentity hook to access login, clear, loginStatus, and identity. Component renders 'Login' when unauthenticated, 'Logout' when authenticated, and 'Logging in...' during authentication flow. On logout, clear queryClient to reset all cached data. Include disabled state during login process. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Hero.tsx",
+          "operation": "modify",
+          "description": "Import and render the LoginButton component in the navigation bar alongside existing smooth-scroll links. Position it prominently on the right side of the nav to ensure visibility in both desktop and mobile viewports."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Update Community Ratings section to persist and load ratings via backend canister, pre-populate authenticated user's scores, and prompt unauthenticated users to log in",
+      "acceptanceCriteria": [
+        "On load, authenticated users see their own previously submitted scores pre-filled in the sliders",
+        "Submitting a rating calls the backend submitRating function rather than writing to localStorage",
+        "Community aggregate averages and submission counts are computed from all backend-stored ratings",
+        "Unauthenticated users see a 'Log in to rate' prompt instead of enabled sliders",
+        "The leaderboard and Compare section continue to update dynamically based on the community aggregate from the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create a custom React Query hook that fetches the current user's profile using actor.getCallerUserProfile(). Return isLoading state that combines actorFetching and query.isLoading to prevent flash of profile setup modal. Enable query only when actor is available and not fetching. Use queryKey ['currentUserProfile']. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook that calls actor.saveCallerUserProfile(profile) and invalidates the ['currentUserProfile'] query on success. Handle loading and error states appropriately."
+        },
+        {
+          "path": "frontend/src/hooks/useGetMyRating.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches the authenticated user's own rating for a specific drink using actor.getMyRating(drinkId). Accept drinkId as parameter. Enable only when actor is available and user is authenticated. Return null if no rating exists. Use queryKey ['myRating', drinkId]."
+        },
+        {
+          "path": "frontend/src/hooks/useGetDrinkRatings.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches all ratings for a given drink using actor.getDrinkRatings(drinkId). Accept drinkId as parameter. Public read capability, no authentication required. Compute aggregate averages and submission counts in the hook. Use queryKey ['drinkRatings', drinkId]."
+        },
+        {
+          "path": "frontend/src/hooks/useRateDrink.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook that calls actor.rateDrink(drinkId, rating) to submit or update a user's rating. On success, invalidate both ['myRating', drinkId] and ['drinkRatings', drinkId] queries. Handle loading, error, and authorization failure states."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a modal dialog component that prompts first-time authenticated users to enter their name. Use shadcn/ui Dialog component. Accept name input, validate non-empty, and call useSaveCallerUserProfile on submit. Display loading state during save. Close modal automatically on success. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/UserRatingCard.tsx",
+          "operation": "modify",
+          "description": "Refactor to use backend hooks instead of localStorage. Import useInternetIdentity, useGetMyRating, useGetDrinkRatings, and useRateDrink. On mount, fetch authenticated user's existing rating via useGetMyRating and pre-populate sliders. Fetch community aggregate via useGetDrinkRatings. If user is unauthenticated, disable sliders and display 'Log in to rate' prompt. On submit, call useRateDrink mutation with drinkId and scores. Display loading state during submission. Handle backend authorization errors gracefully."
+        },
+        {
+          "path": "frontend/src/components/UserRatings.tsx",
+          "operation": "modify",
+          "description": "Remove dependency on useUserRatings hook since ratings are now fetched per-card via backend hooks. Keep the section layout and grid structure intact. Each UserRatingCard now manages its own backend state independently."
+        },
+        {
+          "path": "frontend/src/components/Leaderboard.tsx",
+          "operation": "modify",
+          "description": "Update to fetch community aggregate scores from backend via useGetDrinkRatings for each drink. Compute composite score combining aura averages and backend community ratings. Remove dependency on localStorage-based useUserRatings hook."
+        },
+        {
+          "path": "frontend/src/components/CompareSection.tsx",
+          "operation": "modify",
+          "description": "Update to fetch community scores from backend via useGetDrinkRatings for all drinks. Replace localStorage-based community data with backend-sourced aggregates in the bar chart."
+        },
+        {
+          "path": "frontend/src/components/AuraRatings.tsx",
+          "operation": "modify",
+          "description": "Update to fetch community aggregate data from backend via useGetDrinkRatings for each drink. Pass backend-sourced community scores to AuraRatingCard components for overlay display."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and integrate ProfileSetupModal. Use useInternetIdentity and useGetCallerUserProfile hooks. Show ProfileSetupModal when isAuthenticated && !profileLoading && isFetched && userProfile === null. Remove useUserRatings hook import and state since ratings are now managed per-component via backend."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add 'Add a New Drink' form within Community Ratings section for authenticated users with name, description, and 7 category sliders",
+      "acceptanceCriteria": [
+        "The 'Add a New Drink' form is only visible when the user is authenticated",
+        "Form includes a required name field, an optional short description field, and 7 labeled sliders (0–10, step 0.1)",
+        "Submitting the form calls addCommunityDrink and submitRating with the provided scores",
+        "The newly added drink card appears in the Community Ratings grid immediately after submission",
+        "Form validates that the drink name is non-empty before allowing submission",
+        "A loading/disabled state is shown on the submit button while the backend call is in progress"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAddCommunityDrink.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook that calls actor.addCommunityDrink(name, description) and returns the generated drink ID. On success, invalidate ['communityDrinks'] query. Handle loading, error, and authorization failure states."
+        },
+        {
+          "path": "frontend/src/hooks/useListCommunityDrinks.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches all community drinks using actor.listCommunityDrinks(). Public read capability, no authentication required. Use queryKey ['communityDrinks']. Return array of CommunityDrink objects."
+        },
+        {
+          "path": "frontend/src/components/AddDrinkForm.tsx",
+          "operation": "create",
+          "description": "Create a form component with required name text input, optional description textarea, and 7 category sliders (Energy, Focus, Taste, Sweetness, Kick, Calories, Value) each ranging 0–10 with step 0.1. Use shadcn/ui form components. On submit, call useAddCommunityDrink mutation to create drink, then call useRateDrink mutation with returned drinkId and slider scores. Validate name is non-empty. Display loading/disabled state on submit button during backend calls. Reset form on success. Handle errors gracefully. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/UserRatings.tsx",
+          "operation": "modify",
+          "description": "Import and conditionally render AddDrinkForm above the drink cards grid. Use useInternetIdentity hook to check authentication status. Show form only when user is authenticated. Add section heading 'Add a New Drink' above the form."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Display community-submitted drinks in Community Ratings section alongside original drinks with name, description, creator, aggregate scores, and rating submission support",
+      "acceptanceCriteria": [
+        "Community drink cards render in the same grid as the original drink rating cards",
+        "Each card shows drink name, optional description, and a truncated creator principal or label",
+        "Aggregate scores and submission count update live after new ratings are submitted",
+        "Authenticated users can rate community-submitted drinks using the same 7-slider interface",
+        "Community drinks are fetched from the backend on page load and refresh after a new drink is added"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CommunityDrinkCard.tsx",
+          "operation": "create",
+          "description": "Create a card component for community-submitted drinks that displays drink name, optional description, and truncated creator principal. Use useGetDrinkRatings to fetch and display aggregate scores and submission count. Include 7 category sliders (0–10, step 0.1) for authenticated users to submit ratings. Use useInternetIdentity to check auth status. If unauthenticated, show 'Log in to rate' prompt. Use useRateDrink mutation to submit ratings. Display loading state during submission. Reuse styling patterns from UserRatingCard for consistency."
+        },
+        {
+          "path": "frontend/src/components/UserRatings.tsx",
+          "operation": "modify",
+          "description": "Import useListCommunityDrinks and CommunityDrinkCard. Fetch community drinks on mount. Render CommunityDrinkCard components in the same grid below the original 5 drink cards. Map over communityDrinks array and render each with key={drink.id}. Ensure grid layout accommodates both original and community drinks seamlessly."
+        },
+        {
+          "path": "frontend/src/data/auraScores.ts",
+          "operation": "modify",
+          "description": "Export the CATEGORIES array constant so it can be imported and reused in AddDrinkForm and CommunityDrinkCard for consistent category labeling across original and community drinks."
+        }
+      ]
+    }
+  ]
+}
